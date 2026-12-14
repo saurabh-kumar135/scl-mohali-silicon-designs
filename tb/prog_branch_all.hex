@@ -1,0 +1,37 @@
+// =============================================================================
+// Program: /home/saurabh-kumar123/tt-shared/tb/prog_branch_all.hex
+// Title: Suite 6: In-Core All Branches (Fwd & Back)
+// Total Words: 32
+// =============================================================================
+FF600093 // 0x00: addi x1, x0, -10         x1 = -10
+00A00113 // 0x04: addi x2, x0, 10          x2 = 10
+00A00193 // 0x08: addi x3, x0, 10          x3 = 10
+FF600213 // 0x0C: addi x4, x0, -10         x4 = -10
+00310463 // 0x10: beq  x2, x3, f_beq       BEQ 10==10 taken
+0640006F // 0x14: jal  x0, trap            Trap
+06208063 // 0x18: beq  x1, x2, trap        BEQ -10==10 not taken
+00209463 // 0x1C: bne  x1, x2, f_bne       BNE -10!=10 taken
+0580006F // 0x20: jal  x0, trap            Trap
+04311A63 // 0x24: bne  x2, x3, trap        BNE 10!=10 not taken
+0020C463 // 0x28: blt  x1, x2, f_blt       BLT -10<10 taken
+04C0006F // 0x2C: jal  x0, trap            Trap
+04114463 // 0x30: blt  x2, x1, trap        BLT 10<-10 not taken
+00115463 // 0x34: bge  x2, x1, f_bge       BGE 10>=-10 taken
+0400006F // 0x38: jal  x0, trap            Trap
+0220DE63 // 0x3C: bge  x1, x2, trap        BGE -10>=10 not taken
+00116463 // 0x40: bltu x2, x1, f_bltu      BLTU 10 < unsigned -10 taken
+0340006F // 0x44: jal  x0, trap            Trap
+0220E863 // 0x48: bltu x1, x2, trap        BLTU unsigned -10 < 10 not taken
+0020F463 // 0x4C: bgeu x1, x2, f_bgeu      BGEU unsigned -10 >= 10 taken
+0280006F // 0x50: jal  x0, trap            Trap
+02117263 // 0x54: bgeu x2, x1, trap        BGEU 10 >= unsigned -10 not taken
+00300293 // 0x58: addi x5, x0, 3           x5 = 3 (loop counter)
+00000313 // 0x5C: addi x6, x0, 0           x6 = 0
+00530313 // 0x60: addi x6, x6, 5           x6 += 5
+FFF28293 // 0x64: addi x5, x5, -1          x5 -= 1
+FE029CE3 // 0x68: bne  x5, x0, loop_back   Backward branch while x5!=0
+00029663 // 0x6C: bne  x5, x0, trap        Backward branch not taken
+03C00513 // 0x70: addi x10, x0, 60         Success: x10 = 60
+00000063 // 0x74: beq  x0, x0, halt        Halt loop
+FFF00513 // 0x78: addi x10, x0, -1         Trap: x10 = -1
+00000063 // 0x7C: beq  x0, x0, trap_halt   Trap halt loop

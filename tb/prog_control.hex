@@ -1,0 +1,30 @@
+// =============================================================================
+// Program: prog_control.hex
+// Target: RV32E Core (Task 001)
+// Description: Directed Control Flow Test (Loop, BNE, JAL, JALR).
+// Expected Final Result: debug_x10 = 0x00000037 (55)
+//
+// Assembly Listing:
+// 00: addi x1, x0, 5        // x1 = 5 (loop counter)
+// 04: addi x10, x0, 0       // x10 = 0 (accumulator)
+// 08: addi x10, x10, 10     // x10 += 10 (loop body)
+// 0C: addi x1, x1, -1       // x1 -= 1
+// 10: bne  x1, x0, -8       // branch back to 0x08 while x1 != 0 (runs 5x -> x10 = 50)
+// 14: jal  x2, 8            // jump to 0x1C (skips 0x18), x2 = return addr 0x18
+// 18: addi x10, x10, 99     // SKIPPED
+// 1C: addi x10, x10, 5      // x10 = 50 + 5 = 55
+// 20: jalr x3, 16(x2)       // target = (x2 + 16) & ~1 = (0x18 + 0x10) = 0x28 (skips 0x24)
+// 24: addi x10, x10, 99     // SKIPPED
+// 28: beq  x0, x0, 0        // halt loop (x10 = 55)
+// =============================================================================
+00500093
+00000513
+00A50513
+FFF08093
+FE009CE3
+0080016F
+06350513
+00550513
+010101E7
+06350513
+00000063

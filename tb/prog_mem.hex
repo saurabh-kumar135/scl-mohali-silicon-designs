@@ -1,0 +1,18 @@
+// =============================================================================
+// Program: prog_mem.hex
+// Target: RV32E Core (Task 001)
+// Description: Directed Data Memory Load/Store Test (SW and LW).
+// Expected Final Result: debug_x10 = 0xCAFEBABE
+//
+// Assembly Listing:
+// 00: lui  x1, 0xCAFEC     // x1 = 0xCAFEC000
+// 04: addi x1, x1, -1346   // x1 = 0xCAFEBABE (sign-extended immediate 0xABE)
+// 08: sw   x1, 0(x0)       // mem[0] = 0xCAFEBABE
+// 0C: lw   x10, 0(x0)      // x10 = mem[0] = 0xCAFEBABE
+// 10: beq  x0, x0, 0       // halt loop (branch to self)
+// =============================================================================
+CAFEC0B7
+ABE08093
+00102023
+00002503
+00000063

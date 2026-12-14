@@ -1,0 +1,23 @@
+// =============================================================================
+// Program: prog_illegal.hex
+// Target: RV32E Core (Task 002 Discriminative Suite 4)
+// Description: Directed RV32E Architectural Constraint Test.
+//              Attempts to write and read non-existent register x16:
+//              - addi x16, x0, 50   (rd=16 > 15 -> ILLEGAL)
+//              - addi x10, x16, 5   (rs1=16 > 15 -> ILLEGAL; if executed gave 5 or 55)
+//              - sub  x10, x0, x16  (rs2=16 > 15 -> ILLEGAL; if executed gave 0 or -50)
+//              Because illegal instructions behave as NOP, x10 remains 119 (0x77).
+// Expected Final Result: debug_x10 = 0x00000077 (119), halt at 0x10.
+//
+// Assembly Listing:
+// 00: addi x10, x0, 119     // x10 = 119 (0x77)
+// 04: addi x16, x0, 50      // ILLEGAL in RV32E (rd=16) -> NOP
+// 08: addi x10, x16, 5      // ILLEGAL in RV32E (rs1=16) -> NOP (would give 5 if read-0)
+// 0C: sub  x10, x0, x16     // ILLEGAL in RV32E (rs2=16) -> NOP (would give 0 if read-0)
+// 10: beq  x0, x0, 0        // halt loop (x10 strictly remains 0x77)
+// =============================================================================
+07700513
+03200813
+00580513
+41000533
+00000063

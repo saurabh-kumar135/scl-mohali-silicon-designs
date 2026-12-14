@@ -1,0 +1,16 @@
+// =============================================================================
+// Program: /home/saurabh-kumar123/tt-shared/tb/prog_x0.hex
+// Title: Suite 8: x0 Immutability & Link Discard
+// Total Words: 11
+// =============================================================================
+00A00093 // 0x00: addi x1, x0, 10          x1 = 10
+00500013 // 0x04: addi x0, x0, 5           addi x0, x0, 5 (ignored)
+00102023 // 0x08: sw   x1, 0(x0)           sw x1, 0(x0)
+00002003 // 0x0C: lw   x0, 0(x0)           lw x0, 0(x0) (ignored)
+0080006F // 0x10: jal  x0, skip_jal        jal x0 (jump without link)
+06308093 // 0x14: addi x1, x1, 99          Trap: should be skipped
+02400113 // 0x18: addi x2, x0, 36          x2 = 32 (target PC)
+00010067 // 0x1C: jalr x0, 0(x2)           jalr x0, 0(x2) (jump without link)
+06308093 // 0x20: addi x1, x1, 99          Trap: should be skipped by jalr
+01408513 // 0x24: addi x10, x1, 20         x10 = 10 + 20 = 30
+00000063 // 0x28: beq  x0, x0, halt        Halt loop

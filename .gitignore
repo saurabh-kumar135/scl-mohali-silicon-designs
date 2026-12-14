@@ -1,0 +1,21 @@
+# Block any proprietary PDK, foundry, layout, or simulation binary files
+*.gds
+*.oas
+*.lef
+*.lib
+*.db
+*.def
+*.spef
+*.sdf
+*.spice
+*.sp
+*.mag
+*.vvp
+*.vcd
+*.zip
+*.tar*
+*.pdf
+*.docx
+pdk/
+__pycache__/
+mutants/
